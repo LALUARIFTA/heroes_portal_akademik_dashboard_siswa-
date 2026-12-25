@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #F59E0B;
+  --surface-bg: #F8FAFC;
+  --canvas-bg: #E2E8F4;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans Variable', 'Inter Variable', system-ui, sans-serif;
+  background: linear-gradient(135deg, #DCE3F2 0%, #E8EDF8 55%, #DDE4F4 100%);
+  color: #0F172A;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom slim scrollbar matching Royal Indigo palette */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 70, 229, 0.45);
+}
+
+/* Clean corporate/SaaS crisp animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.animate-fade-up {
+  animation: fadeSlideUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-scale-in {
+  animation: scaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-drawer-in {
+  animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.stagger-1 { animation-delay: 0.04s; }
+.stagger-2 { animation-delay: 0.08s; }
+.stagger-3 { animation-delay: 0.12s; }
+.stagger-4 { animation-delay: 0.16s; }
+
+/* Sidebar active pill matching reference screenshot */
+.nav-item {
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-item.active {
+  background: #FFFFFF;
+  color: #0F172A;
+  font-weight: 700;
+  box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.14), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+}
+.nav-item.active .nav-icon {
+  color: #4F46E5;
+}
+.nav-item:not(.active):hover {
+  background: rgba(255, 255, 255, 0.65);
+  color: #334155;
+  transform: translateX(2px);
+}
+
+/* Timetable row hover lift */
+.timetable-card {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+.timetable-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -8px rgba(79, 70, 229, 0.18);
+}
+
+/* Stat card hover */
+.stat-card {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -10px rgba(79, 70, 229, 0.15);
+  border-color: rgba(99, 102, 241, 0.28);
+}
+
+/* Tooltip utility */
+[data-tooltip] {
+  position: relative;
+}
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: #0F172A;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  z-index: 60;
+}
+[data-tooltip]:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Calendar cell circle */
+.cal-day {
+  transition: all 0.16s ease;
+}
+.cal-day:hover:not(.cal-muted) {
+  background: #EEF2FF;
+  color: #4F46E5;
+}
+
+/* Mark carousel circle */
+.mark-circle {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mark-circle.is-active {
+  width: 68px;
+  height: 68px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #4F46E5 0%, #6366F1 100%);
+  color: #FFFFFF;
+  box-shadow: 0 14px 28px -6px rgba(79, 70, 229, 0.45);
+}
+.mark-circle:not(.is-active) {
+  width: 42px;
+  height: 42px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: #F1F5F9;
+  color: #64748B;
+}
+.mark-circle:not(.is-active):hover {
+  background: #E0E7FF;
+  color: #4F46E5;
+  transform: scale(1.08);
+}
+
+.blend-img {
+  mix-blend-mode: multiply;
+}

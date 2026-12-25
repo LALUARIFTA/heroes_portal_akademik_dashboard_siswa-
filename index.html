@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heroes — Portal Akademik & Dashboard Siswa</title>
+  <meta name="description" content="Demo portal akademik siswa: jadwal pelajaran, nilai, kehadiran, tugas, dan kalender ujian." />
+  <link rel="icon" type="image/svg+xml" href="/src/assets/images/heroes-emblem.svg?no-inline" />
+</head>
+<body class="min-h-screen lg:h-screen lg:overflow-hidden flex items-center justify-center p-0 sm:p-3 lg:p-5">
+
+  <noscript>Aktifkan JavaScript untuk menggunakan dashboard Heroes.</noscript>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobile-sidebar-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 hidden lg:hidden transition-opacity"></div>
+
+  <!-- Main Dashboard App Shell (1:1 Rounded Container) -->
+  <div id="app-shell" class="w-full max-w-[1440px] min-h-screen lg:h-[calc(100vh-2.5rem)] lg:max-h-[920px] bg-white sm:rounded-[28px] shadow-shell flex overflow-hidden relative border border-white/70">
+
+    <!-- ==================== 1. LEFT SIDEBAR ==================== -->
+    <aside id="left-sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-[236px] lg:w-[218px] shrink-0 bg-[#F8FAFC] border-r border-slate-100/80 flex flex-col justify-between h-full overflow-y-auto transition-transform duration-300 -translate-x-full lg:translate-x-0">
+      <div>
+        <!-- Brand Logo Header -->
+        <div class="px-6 pt-7 pb-6 flex items-center justify-between">
+          <button type="button" id="brand-logo-btn" class="flex items-center gap-2.5 group focus:outline-none">
+            <img src="/src/assets/images/heroes-emblem.svg?no-inline" width="28" height="28" alt="" class="transition-transform duration-300 group-hover:rotate-12" />
+            <span class="text-[19px] font-extrabold tracking-tight text-slate-800">heroes</span>
+          </button>
+          <button type="button" id="close-mobile-sidebar" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60" aria-label="Tutup Menu">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Main Navigation -->
+        <nav id="sidebar-nav" class="px-3.5 space-y-1" aria-label="Navigasi Utama">
+          <button type="button" data-route="dashboard" class="nav-item active w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl text-[13.5px] text-slate-500">
+            <i data-lucide="compass" class="nav-icon w-[17px] h-[17px] shrink-0"></i>
+            <span>Dashboard</span>
+          </button>
+          <button type="button" data-route="marks" class="nav-item w-full flex items-center justify-between px-4 py-2.5 rounded-2xl text-[13.5px] text-slate-500">
+            <span class="flex items-center gap-3">
+              <i data-lucide="award" class="nav-icon w-[17px] h-[17px] shrink-0"></i>
+              <span>Nilai</span>
+            </span>
+            <span id="nav-badge-marks" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-brand-50 text-brand-600"></span>
+          </button>
+          <button type="button" data-route="attendances" class="nav-item w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl text-[13.5px] text-slate-500">
+            <i data-lucide="user-check" class="nav-icon w-[17px] h-[17px] shrink-0"></i>
+            <span>Kehadiran</span>
+          </button>
+          <button type="button" data-route="messages" class="nav-item w-full flex items-center justify-between px-4 py-2.5 rounded-2xl text-[13.5px] text-slate-500">
+            <span class="flex items-center gap-3">
+              <i data-lucide="mail" class="nav-icon w-[17px] h-[17px] shrink-0"></i>
+              <span>Pesan</span>
+            </span>
+            <span id="nav-badge-messages" class="text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-accent-100 text-accent-600"></span>
+          </button>
+          <button type="button" data-route="timetable" class="nav-item w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl text-[13.5px] text-slate-500">
+            <i data-lucide="calendar-days" class="nav-icon w-[17px] h-[17px] shrink-0"></i>
+            <span>Jadwal</span>
+          </button>
+          <button type="button" data-route="homeworks" class="nav-item w-full flex items-center justify-between px-4 py-2.5 rounded-2xl text-[13.5px] text-slate-500">
+            <span class="flex items-center gap-3">
+              <i data-lucide="book-open-check" class="nav-icon w-[17px] h-[17px] shrink-0"></i>
+              <span>Tugas</span>
+            </span>
+            <span id="nav-badge-homeworks" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-200/70 text-slate-600"></span>
+          </button>
+          <button type="button" data-route="alerts" class="nav-item w-full flex items-center justify-between px-4 py-2.5 rounded-2xl text-[13.5px] text-slate-500">
+            <span class="flex items-center gap-3">
+              <i data-lucide="megaphone" class="nav-icon w-[17px] h-[17px] shrink-0"></i>
+              <span>Peringatan</span>
+            </span>
+            <span id="nav-badge-alerts" class="text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-600"></span>
+          </button>
+          <button type="button" data-route="settings" class="nav-item w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl text-[13.5px] text-slate-500">
+            <i data-lucide="settings" class="nav-icon w-[17px] h-[17px] shrink-0"></i>
+            <span>Pengaturan</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Sidebar Editorial Illustration -->
+      <div class="px-4 pt-4 pb-3 mt-4">
+        <div class="relative rounded-2xl overflow-hidden bg-[#F8FAFC]">
+          <img
+            src="/src/assets/images/student-reading.jpg"
+            alt="Ilustrasi siswa membaca buku"
+            class="w-full h-[142px] object-contain blend-img select-none pointer-events-none"
+          />
+        </div>
+        <p class="text-[10.5px] text-slate-400 text-center mt-1">&copy; 2026 Heroes Academy</p>
+      </div>
+    </aside>
+
+    <!-- ==================== 2. CENTER MAIN CONTENT ==================== -->
+    <div id="main-scroll-area" class="flex-1 flex flex-col min-w-0 h-full overflow-y-auto bg-white relative">
+
+      <!-- Sticky Topbar -->
+      <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-100/70 px-5 sm:px-8 py-4 sm:py-5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" id="open-mobile-sidebar" class="lg:hidden p-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-brand-50 hover:text-brand-600 transition-colors" aria-label="Buka Menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="min-w-0">
+            <div id="topbar-breadcrumb" class="hidden text-[11px] font-semibold uppercase tracking-wider text-brand-600 mb-0.5 flex items-center gap-1.5">
+              <span>Heroes</span>
+              <i data-lucide="chevron-right" class="w-3 h-3 text-slate-400"></i>
+              <span id="breadcrumb-current">Dashboard</span>
+            </div>
+            <h1 id="topbar-title" class="text-xl sm:text-[23px] font-medium text-slate-800 truncate tracking-tight">
+              Halo, <span id="greeting-first-name" class="font-extrabold text-slate-900">Clara</span>!
+            </h1>
+          </div>
+        </div>
+
+        <!-- Right Topbar Controls -->
+        <div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+          <span id="topbar-date" class="hidden md:inline-block text-[13px] font-medium text-slate-400">
+            25 Desember 2026, Jumat
+          </span>
+
+          <!-- Global Search Trigger & Popover -->
+          <div class="sm:relative">
+            <button type="button" id="global-search-btn" aria-label="Cari di portal" data-tooltip="Cari Cepat (Ctrl+K)" class="w-9 h-9 rounded-xl bg-slate-100/90 hover:bg-brand-50 text-slate-600 hover:text-brand-600 flex items-center justify-center transition-colors">
+              <i data-lucide="search" class="w-[17px] h-[17px]"></i>
+            </button>
+            <!-- Search Dropdown Panel -->
+            <div id="global-search-panel" class="hidden absolute inset-x-3 top-full mt-2.5 sm:left-auto sm:right-0 sm:w-[360px] bg-white rounded-2xl shadow-xl border border-slate-100 p-3.5 z-50 animate-scale-in">
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input
+                  type="text"
+                  id="global-search-input"
+                  aria-label="Kata kunci pencarian"
+                  placeholder="Cari nilai, tugas, jadwal, pesan..."
+                  class="w-full pl-9 pr-8 py-2 text-xs rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/15"
+                />
+                <button type="button" id="global-search-clear" aria-label="Hapus pencarian" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                  <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+              <div id="global-search-results" class="mt-2.5 max-h-64 overflow-y-auto divide-y divide-slate-100 text-xs">
+                <p class="py-4 text-center text-slate-400">Ketik kata kunci untuk mencari di seluruh portal.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notification Bell & Dropdown -->
+          <div class="sm:relative">
+            <button type="button" id="notif-bell-btn" aria-label="Notifikasi" data-tooltip="Notifikasi" class="relative w-9 h-9 rounded-xl bg-accent-50 hover:bg-accent-100 text-accent-600 flex items-center justify-center transition-colors">
+              <i data-lucide="bell" class="w-[17px] h-[17px]"></i>
+              <span id="notif-count-badge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-brand-600 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">4</span>
+            </button>
+            <!-- Notification Dropdown Panel -->
+            <div id="notif-panel" class="hidden absolute inset-x-3 top-full mt-2.5 sm:left-auto sm:right-0 sm:w-[350px] bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden z-50 animate-scale-in">
+              <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+                <div class="flex items-center gap-2">
+                  <h3 class="text-xs font-bold text-slate-800">Notifikasi</h3>
+                  <span id="notif-panel-unread" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-100 text-brand-700">4 baru</span>
+                </div>
+                <button type="button" id="mark-all-notifs-btn" class="text-[11px] font-semibold text-brand-600 hover:text-brand-700">Tandai semua dibaca</button>
+              </div>
+              <div id="notif-list" class="max-h-72 overflow-y-auto divide-y divide-slate-100"></div>
+              <div class="px-4 py-2.5 bg-slate-50/70 border-t border-slate-100 text-center">
+                <button type="button" id="view-all-alerts-btn" class="text-[11.5px] font-semibold text-brand-600 hover:text-brand-700">Lihat semua peringatan &rarr;</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Right Profile Drawer Trigger -->
+          <button type="button" id="open-mobile-profile" class="xl:hidden w-9 h-9 rounded-xl overflow-hidden ring-2 ring-brand-100 focus:outline-none" aria-label="Profil Siswa">
+            <img id="mobile-header-avatar" src="/src/assets/images/profile-avatar.jpg" alt="Avatar" class="w-full h-full object-cover" />
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Route View Container -->
+      <main id="main-view-container" class="flex-1 px-5 sm:px-8 py-5 sm:py-6 space-y-7">
+        <!-- Rendered dynamically by JS based on activeRoute -->
+      </main>
+    </div>
+
+    <!-- ==================== 3. RIGHT PROFILE & STATS SIDEBAR ==================== -->
+    <div id="mobile-profile-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 hidden xl:hidden"></div>
+    <aside id="right-sidebar" class="fixed xl:static inset-y-0 right-0 z-50 w-[280px] xl:w-[270px] shrink-0 bg-white border-l border-slate-100 flex flex-col justify-between h-full overflow-y-auto px-5 py-6 transition-transform duration-300 translate-x-full xl:translate-x-0">
+      <div>
+        <!-- Mobile close button -->
+        <div class="flex xl:hidden justify-end mb-2">
+          <button type="button" id="close-mobile-profile" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Profile Header + Dropdown Menu -->
+        <div class="relative flex flex-col items-center text-center">
+          <button type="button" id="profile-menu-btn" class="group relative focus:outline-none" data-tooltip="Menu Profil">
+            <div class="w-[82px] h-[82px] rounded-2xl overflow-hidden bg-accent-50 ring-4 ring-brand-50/70 shadow-sm transition-transform duration-200 group-hover:scale-[1.03]">
+              <img
+                id="sidebar-profile-avatar"
+                src="/src/assets/images/profile-avatar.jpg"
+                alt="Foto profil siswa"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <!-- Online status dot -->
+            <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 ring-3 ring-white"></span>
+          </button>
+
+          <button type="button" id="profile-name-trigger" class="mt-3.5 inline-flex items-center gap-1 text-[16px] font-bold text-slate-900 hover:text-brand-600 transition-colors">
+            <span id="profile-full-name">Clara Wijaya</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
+          </button>
+          <p id="profile-role-text" class="text-[12px] font-semibold text-accent-600 mt-0.5">Siswa &bull; XII IPA 1</p>
+
+          <!-- Profile Dropdown Panel -->
+          <div id="profile-dropdown" class="hidden absolute top-[132px] right-0 left-0 mx-auto w-56 bg-white rounded-2xl shadow-xl border border-slate-100 py-1.5 z-50 text-left animate-scale-in">
+            <div class="px-3.5 py-2 border-b border-slate-100">
+              <p class="text-[11px] font-semibold text-slate-400">ID Siswa</p>
+              <p id="profile-dropdown-id" class="text-xs font-bold text-slate-800">DEMO-0842</p>
+            </div>
+            <button type="button" data-profile-action="settings" class="w-full px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-2.5">
+              <i data-lucide="user-cog" class="w-3.5 h-3.5"></i> Pengaturan Profil
+            </button>
+            <button type="button" data-profile-action="marks" class="w-full px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-2.5">
+              <i data-lucide="award" class="w-3.5 h-3.5"></i> Rapor & Nilai
+            </button>
+            <button type="button" data-profile-action="reset" class="w-full px-3.5 py-2 text-xs font-medium text-amber-600 hover:bg-amber-50 flex items-center gap-2.5">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Data Default
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Stacked Stat Cards (1:1 Screenshot Match) -->
+        <div class="mt-6 space-y-3">
+          <!-- Stat 1: Lucky Number / Streak -->
+          <div class="stat-card rounded-2xl bg-[#F8FAFC] border border-slate-100/90 px-4 py-3 flex items-center justify-between gap-2 cursor-pointer" data-stat-nav="attendances">
+            <div>
+              <p class="text-[11.5px] font-medium text-slate-400">Nomor hoki</p>
+              <p id="stat-lucky-number" class="text-[22px] font-extrabold text-accent-500 leading-tight mt-0.5 tabular-nums">27</p>
+            </div>
+            <img
+              src="/src/assets/images/lucky-number.jpg"
+              alt="Ilustrasi nomor keberuntungan"
+              class="w-[62px] h-[62px] rounded-xl object-contain blend-img shrink-0"
+            />
+          </div>
+
+          <!-- Stat 2: Marks Average -->
+          <div class="stat-card rounded-2xl bg-[#F8FAFC] border border-slate-100/90 px-4 py-3 flex items-center justify-between gap-2 cursor-pointer" data-stat-nav="marks">
+            <div>
+              <p class="text-[11.5px] font-medium text-slate-400">Rata-rata nilai</p>
+              <p id="stat-marks-avg" class="text-[22px] font-extrabold text-brand-700 leading-tight mt-0.5 tabular-nums">4.82</p>
+            </div>
+            <img
+              src="/src/assets/images/grade-trophy.jpg"
+              alt="Ilustrasi piala rata-rata nilai"
+              class="w-[62px] h-[62px] rounded-xl object-contain blend-img shrink-0"
+            />
+          </div>
+
+          <!-- Stat 3: Place in Class -->
+          <div class="stat-card rounded-2xl bg-[#F8FAFC] border border-slate-100/90 px-4 py-3 flex items-center justify-between gap-2 cursor-pointer" data-stat-nav="marks">
+            <div>
+              <p class="text-[11.5px] font-medium text-slate-400">Peringkat kelas</p>
+              <p id="stat-class-rank" class="text-[22px] font-extrabold text-brand-600 leading-tight mt-0.5 tabular-nums">2</p>
+            </div>
+            <img
+              src="/src/assets/images/class-rank.jpg"
+              alt="Ilustrasi peringkat kelas"
+              class="w-[62px] h-[62px] rounded-xl object-contain blend-img shrink-0"
+            />
+          </div>
+        </div>
+
+        <!-- Radial Gauge Chart: Time to Vacation (Real Chart.js) -->
+        <div class="mt-6 pt-2 flex flex-col items-center">
+          <div class="relative w-[188px] h-[165px]">
+            <!-- Radial Tick Labels matching screenshot -->
+            <span class="absolute top-0 left-1/2 -translate-x-1/2 text-[10px] font-semibold text-slate-400">50</span>
+            <span class="absolute top-[42%] left-0 text-[10px] font-semibold text-slate-400">25</span>
+            <span class="absolute top-[42%] right-0 text-[10px] font-semibold text-slate-400">75</span>
+            <span class="absolute bottom-1 left-5 text-[10px] font-semibold text-slate-400">0</span>
+            <span class="absolute bottom-1 right-4 text-[10px] font-semibold text-slate-400">100</span>
+
+            <div class="w-[152px] h-[152px] mx-auto pt-3">
+              <canvas id="vacation-gauge-chart"></canvas>
+            </div>
+            <div class="absolute inset-0 flex flex-col items-center justify-center pt-5 pointer-events-none">
+              <span class="text-[10.5px] font-medium text-slate-400">Menuju liburan</span>
+              <span id="vacation-days-label" class="text-[18px] font-extrabold text-slate-800 mt-0.5">187 hari</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-4 border-t border-slate-100 pt-4 text-center text-xs text-slate-500">Mode demo · Data tersimpan di browser</p>
+    </aside>
+  </div>
+
+  <!-- ==================== GLOBAL CRUD MODAL ==================== -->
+  <div id="crud-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs">
+    <div id="crud-modal-card" class="bg-white rounded-3xl shadow-2xl border border-slate-100 w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden animate-scale-in">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
+        <div>
+          <h3 id="crud-modal-title" class="text-base font-bold text-slate-900">Tambah Data</h3>
+          <p id="crud-modal-subtitle" class="text-xs text-slate-500 mt-0.5">Lengkapi formulir di bawah ini</p>
+        </div>
+        <button type="button" id="crud-modal-close" class="w-8 h-8 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 flex items-center justify-center transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="crud-modal-form" class="p-6 overflow-y-auto space-y-4" novalidate>
+        <div id="crud-modal-fields" class="space-y-4"></div>
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
+          <button type="button" id="crud-modal-cancel" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">Batal</button>
+          <button type="submit" id="crud-modal-submit" class="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 shadow-sm transition-colors">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== DETAIL SLIDE-OVER DRAWER ==================== -->
+  <div id="detail-drawer" class="fixed inset-0 z-[70] hidden justify-end bg-slate-900/40 backdrop-blur-xs">
+    <div id="detail-drawer-panel" class="bg-white w-full max-w-md h-full shadow-2xl border-l border-slate-100 flex flex-col animate-drawer-in">
+      <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
+        <div>
+          <span id="drawer-badge" class="inline-block text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-700 mb-1">Detail</span>
+          <h3 id="drawer-title" class="text-base font-bold text-slate-900">Rincian Data</h3>
+        </div>
+        <button type="button" id="detail-drawer-close" class="w-8 h-8 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="detail-drawer-body" class="flex-1 p-6 overflow-y-auto space-y-4"></div>
+      <div id="detail-drawer-footer" class="px-6 py-4 border-t border-slate-100 bg-slate-50/50 flex items-center justify-end gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRMATION DIALOG ==================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-100 w-full max-w-sm p-6 animate-scale-in">
+      <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
+        <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+      </div>
+      <h3 id="confirm-title" class="text-base font-bold text-slate-900">Konfirmasi Hapus</h3>
+      <p id="confirm-message" class="text-xs text-slate-500 mt-1.5 leading-relaxed">Apakah Anda yakin ingin menghapus data ini? Tindakan ini tidak dapat dibatalkan.</p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button type="button" id="confirm-cancel" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200">Batal</button>
+        <button type="button" id="confirm-ok" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[90] flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
