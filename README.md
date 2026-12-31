@@ -1,6 +1,6 @@
 # Heroes — Portal Akademik Siswa
 
-Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA)
+Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA) · [Portofolio](https://porto.laluarif.site/)
 
 Template frontend berbahasa Indonesia untuk portal akademik. Dashboard dapat dibuka tanpa login dan sudah berisi jadwal, nilai, kehadiran, tugas, pesan, serta notifikasi contoh.
 
